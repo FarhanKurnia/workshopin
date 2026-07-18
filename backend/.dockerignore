@@ -1,0 +1,6 @@
+tmp/
+.git/
+.env
+*.md
+.air.toml
+docker-compose.yml

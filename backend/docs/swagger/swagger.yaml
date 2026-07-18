@@ -1,0 +1,2807 @@
+basePath: /api/v1
+definitions:
+  github_com_workshopin_backend_internal_dto.CreateCategoryRequest:
+    properties:
+      category_name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - category_name
+    type: object
+  github_com_workshopin_backend_internal_dto.CreateEventRequest:
+    properties:
+      banner_url:
+        type: string
+      category_uuid:
+        type: string
+      description:
+        minLength: 10
+        type: string
+      end_date:
+        type: string
+      event_type:
+        enum:
+        - online
+        - offline
+        - hybrid
+        type: string
+      facility_uuids:
+        items:
+          type: string
+        type: array
+      location:
+        type: string
+      quota:
+        minimum: 1
+        type: integer
+      start_date:
+        type: string
+      title:
+        maxLength: 200
+        minLength: 3
+        type: string
+    required:
+    - category_uuid
+    - description
+    - end_date
+    - event_type
+    - quota
+    - start_date
+    - title
+    type: object
+  github_com_workshopin_backend_internal_dto.CreateFacilityRequest:
+    properties:
+      facility_name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - facility_name
+    type: object
+  github_com_workshopin_backend_internal_dto.CreateSupportTicketRequest:
+    properties:
+      category:
+        enum:
+        - platform_issue
+        - payment_issue
+        - organizer_issue
+        type: string
+      message:
+        minLength: 10
+        type: string
+      subject:
+        maxLength: 200
+        minLength: 3
+        type: string
+    required:
+    - category
+    - message
+    - subject
+    type: object
+  github_com_workshopin_backend_internal_dto.CreateTicketRequest:
+    properties:
+      description:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      price:
+        minimum: 0
+        type: number
+      quantity:
+        minimum: 1
+        type: integer
+      sales_end:
+        type: string
+      sales_start:
+        type: string
+    required:
+    - name
+    - price
+    - quantity
+    - sales_end
+    - sales_start
+    type: object
+  github_com_workshopin_backend_internal_dto.CreateTransactionRequest:
+    properties:
+      participant_uuid:
+        type: string
+      payment_method:
+        enum:
+        - qris
+        - va
+        - ewallet
+        - credit_card
+        type: string
+    required:
+    - participant_uuid
+    - payment_method
+    type: object
+  github_com_workshopin_backend_internal_dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  github_com_workshopin_backend_internal_dto.OrganizerOnboardingRequest:
+    properties:
+      bank_account_name:
+        maxLength: 200
+        minLength: 2
+        type: string
+      bank_account_number:
+        maxLength: 30
+        minLength: 5
+        type: string
+      bank_uuid:
+        type: string
+      description:
+        minLength: 10
+        type: string
+      instagram_url:
+        type: string
+      organization_name:
+        maxLength: 200
+        minLength: 2
+        type: string
+      website_url:
+        type: string
+    required:
+    - bank_account_name
+    - bank_account_number
+    - bank_uuid
+    - description
+    - organization_name
+    type: object
+  github_com_workshopin_backend_internal_dto.OrganizerUpdateRequest:
+    properties:
+      description:
+        minLength: 10
+        type: string
+      instagram_url:
+        type: string
+      organization_name:
+        maxLength: 200
+        minLength: 2
+        type: string
+      website_url:
+        type: string
+    type: object
+  github_com_workshopin_backend_internal_dto.RefreshRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  github_com_workshopin_backend_internal_dto.RefundRequest:
+    properties:
+      refund_reason:
+        minLength: 10
+        type: string
+      transaction_uuid:
+        type: string
+    required:
+    - refund_reason
+    - transaction_uuid
+    type: object
+  github_com_workshopin_backend_internal_dto.RegisterParticipantRequest:
+    properties:
+      participant_email:
+        type: string
+      participant_name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      participant_phone:
+        maxLength: 20
+        minLength: 8
+        type: string
+      ticket_uuid:
+        type: string
+    required:
+    - participant_email
+    - participant_name
+    - participant_phone
+    - ticket_uuid
+    type: object
+  github_com_workshopin_backend_internal_dto.RegisterRequest:
+    properties:
+      email:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  github_com_workshopin_backend_internal_dto.UpdateEventRequest:
+    properties:
+      banner_url:
+        type: string
+      category_uuid:
+        type: string
+      description:
+        minLength: 10
+        type: string
+      end_date:
+        type: string
+      event_type:
+        enum:
+        - online
+        - offline
+        - hybrid
+        type: string
+      facility_uuids:
+        items:
+          type: string
+        type: array
+      location:
+        type: string
+      quota:
+        minimum: 1
+        type: integer
+      start_date:
+        type: string
+      title:
+        maxLength: 200
+        minLength: 3
+        type: string
+      visibility:
+        enum:
+        - draft
+        - published
+        - cancelled
+        - completed
+        type: string
+    type: object
+  github_com_workshopin_backend_internal_dto.UpdateSupportTicketRequest:
+    properties:
+      status:
+        enum:
+        - open
+        - in_progress
+        - resolved
+        - closed
+        type: string
+    required:
+    - status
+    type: object
+  github_com_workshopin_backend_internal_dto.UpdateTicketRequest:
+    properties:
+      description:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      price:
+        minimum: 0
+        type: number
+      quantity:
+        minimum: 1
+        type: integer
+      sales_end:
+        type: string
+      sales_start:
+        type: string
+    type: object
+  github_com_workshopin_backend_internal_dto.UserUpdateRequest:
+    properties:
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: localhost:8080
+info:
+  contact:
+    email: dev@workshopin.com
+    name: Workshopin API Support
+    url: https://workshopin.com/support
+  description: |-
+    Backend API for Workshopin — a community event registration and payment platform.
+    Handles event registration, participant management, payment processing, settlement tracking, and organizer onboarding.
+  license:
+    name: Proprietary
+    url: https://workshopin.com/license
+  termsOfService: http://swagger.io/terms/
+  title: Workshopin Backend API
+  version: "1.0"
+paths:
+  /api/v1/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate a user with email and password. Returns access token,
+        refresh token, and user profile.
+      parameters:
+      - description: Login request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Authenticate a user
+      tags:
+      - Auth
+  /api/v1/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Validate a refresh token and issue a new access token pair.
+      parameters:
+      - description: Refresh token request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.RefreshRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Refresh access token
+      tags:
+      - Auth
+  /api/v1/auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user with email, password, and role. Creates the
+        user and returns the user profile.
+      parameters:
+      - description: Register request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Register a new user
+      tags:
+      - Auth
+  /api/v1/banks:
+    get:
+      consumes:
+      - application/json
+      description: Returns all supported banks. Public endpoint.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List supported banks
+      tags:
+      - Banks
+  /api/v1/categories:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of event categories. Public endpoint.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List categories
+      tags:
+      - Categories
+    post:
+      consumes:
+      - application/json
+      description: Create a new event category. Admin only.
+      parameters:
+      - description: Create category request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a category
+      tags:
+      - Categories
+  /api/v1/events:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of events with optional filters. Public
+        endpoint.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by category ID
+        format: int64
+        in: query
+        name: category_id
+        type: integer
+      - description: Filter by event type (online, offline, hybrid)
+        in: query
+        name: event_type
+        type: string
+      - description: Filter by visibility (draft, published, cancelled, completed)
+        in: query
+        name: visibility
+        type: string
+      - description: Search by event title
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List events
+      tags:
+      - Events
+    post:
+      consumes:
+      - application/json
+      description: Create a new event as a draft. Organizer only.
+      parameters:
+      - description: Create event request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateEventRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a new event
+      tags:
+      - Events
+  /api/v1/events/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a single event by UUID. Public endpoint.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get event by UUID
+      tags:
+      - Events
+    put:
+      consumes:
+      - application/json
+      description: Update event fields. Organizer only, must be the event owner.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Update event request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.UpdateEventRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update an event
+      tags:
+      - Events
+  /api/v1/events/{uuid}/banner:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload a banner image for an event. Organizer only, must be the
+        event owner. Accepts multipart/form-data.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Banner image file (jpg, jpeg, png, webp)
+        in: formData
+        name: banner
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Upload event banner image
+      tags:
+      - Events
+  /api/v1/events/{uuid}/cancel:
+    put:
+      consumes:
+      - application/json
+      description: Cancel an event. Organizer only, must be the event owner.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Cancel an event
+      tags:
+      - Events
+  /api/v1/events/{uuid}/checkin:
+    post:
+      consumes:
+      - application/json
+      description: Process a participant check-in for an event. Organizer only. The
+        participant UUID is provided in the request body.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Check-in request
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Check in a participant
+      tags:
+      - Checkins
+  /api/v1/events/{uuid}/checkins:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of checked-in participants for an event.
+        Organizer only.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List check-ins for an event
+      tags:
+      - Checkins
+  /api/v1/events/{uuid}/complete:
+    put:
+      consumes:
+      - application/json
+      description: Mark an event as completed. Organizer only, must be the event owner.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Mark event as completed
+      tags:
+      - Events
+  /api/v1/events/{uuid}/participants:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of participants for an event. Organizer
+        only.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List participants for an event
+      tags:
+      - Participants
+  /api/v1/events/{uuid}/publish:
+    put:
+      consumes:
+      - application/json
+      description: Publish a draft event to make it visible publicly. Organizer only.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Publish an event
+      tags:
+      - Events
+  /api/v1/events/{uuid}/register:
+    post:
+      consumes:
+      - application/json
+      description: Register the authenticated user as a participant for an event.
+        Participant role only.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Register participant request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.RegisterParticipantRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Register as participant for an event
+      tags:
+      - Participants
+  /api/v1/events/{uuid}/tickets:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of tickets for an event. Public endpoint.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List tickets for an event
+      tags:
+      - Tickets
+    post:
+      consumes:
+      - application/json
+      description: Create a new ticket tier for an event. Organizer only.
+      parameters:
+      - description: Event UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Create ticket request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a ticket tier for an event
+      tags:
+      - Tickets
+  /api/v1/facilities:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of event facilities. Public endpoint.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List facilities
+      tags:
+      - Facilities
+    post:
+      consumes:
+      - application/json
+      description: Create a new event facility. Admin only.
+      parameters:
+      - description: Create facility request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateFacilityRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a facility
+      tags:
+      - Facilities
+  /api/v1/organizers:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of organizers with optional filters. Admin
+        only.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by verification status
+        in: query
+        name: verification_status
+        type: string
+      - description: Filter by fraud status
+        in: query
+        name: fraud_status
+        type: string
+      - description: Search by organization name
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List organizers
+      tags:
+      - Organizers
+    post:
+      consumes:
+      - application/json
+      description: Create a new organizer profile with pending verification status.
+        Authenticated users can submit onboarding details including bank account info.
+      parameters:
+      - description: Organizer onboarding request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.OrganizerOnboardingRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Onboard a new organizer
+      tags:
+      - Organizers
+  /api/v1/organizers/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns an organizer's public profile by UUID.
+      parameters:
+      - description: Organizer UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get organizer by UUID
+      tags:
+      - Organizers
+    put:
+      consumes:
+      - application/json
+      description: Update the authenticated organizer's profile fields such as organization
+        name, description, and social links.
+      parameters:
+      - description: Organizer UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Update organizer request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.OrganizerUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update organizer profile
+      tags:
+      - Organizers
+  /api/v1/organizers/{uuid}/approve:
+    put:
+      consumes:
+      - application/json
+      description: Approve an organizer's verification status. Admin only.
+      parameters:
+      - description: Organizer UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Approve organizer verification
+      tags:
+      - Organizers
+  /api/v1/organizers/{uuid}/reject:
+    put:
+      consumes:
+      - application/json
+      description: Reject an organizer's verification status. Admin only.
+      parameters:
+      - description: Organizer UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Reject organizer verification
+      tags:
+      - Organizers
+  /api/v1/organizers/me:
+    get:
+      consumes:
+      - application/json
+      description: Returns the authenticated user's own organizer profile.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get authenticated user's organizer profile
+      tags:
+      - Organizers
+  /api/v1/participants/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a participant's registration details by UUID.
+      parameters:
+      - description: Participant UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get participant by UUID
+      tags:
+      - Participants
+  /api/v1/participants/{uuid}/cancel:
+    put:
+      consumes:
+      - application/json
+      description: Cancel the authenticated user's registration. Participant role
+        only.
+      parameters:
+      - description: Participant UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Cancel participant registration
+      tags:
+      - Participants
+  /api/v1/payments/create:
+    post:
+      consumes:
+      - application/json
+      description: Create a new payment transaction for a participant registration.
+      parameters:
+      - description: Create transaction request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a payment transaction
+      tags:
+      - Transactions
+  /api/v1/payments/webhook:
+    post:
+      consumes:
+      - application/json
+      description: Process payment gateway webhook callbacks. Public endpoint called
+        by external payment providers.
+      parameters:
+      - description: Webhook payload
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Handle payment gateway webhook
+      tags:
+      - Payments
+  /api/v1/refunds:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of refunds with optional filters.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by refund status
+        in: query
+        name: refund_status
+        type: string
+      - description: Filter by transaction UUID
+        in: query
+        name: transaction_uuid
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List refunds
+      tags:
+      - Refunds
+    post:
+      consumes:
+      - application/json
+      description: Create a new refund request for a transaction. Participant only.
+      parameters:
+      - description: Refund request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.RefundRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Request a refund
+      tags:
+      - Refunds
+  /api/v1/refunds/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a refund by UUID.
+      parameters:
+      - description: Refund UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get refund by UUID
+      tags:
+      - Refunds
+  /api/v1/refunds/{uuid}/approve:
+    put:
+      consumes:
+      - application/json
+      description: Approve a pending refund request. Admin only.
+      parameters:
+      - description: Refund UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Approve a refund
+      tags:
+      - Refunds
+  /api/v1/refunds/{uuid}/reject:
+    put:
+      consumes:
+      - application/json
+      description: Reject a pending refund request. Admin only.
+      parameters:
+      - description: Refund UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Reject a refund
+      tags:
+      - Refunds
+  /api/v1/settlements:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of settlements with optional filters.
+        Admin only.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by settlement status
+        in: query
+        name: status
+        type: string
+      - description: Filter by organizer UUID
+        in: query
+        name: organizer_uuid
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List settlements
+      tags:
+      - Settlements
+  /api/v1/settlements/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a settlement by UUID. Admin only.
+      parameters:
+      - description: Settlement UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get settlement by UUID
+      tags:
+      - Settlements
+  /api/v1/settlements/{uuid}/complete:
+    post:
+      consumes:
+      - application/json
+      description: Mark a processing settlement as completed. Admin only.
+      parameters:
+      - description: Settlement UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Complete a settlement
+      tags:
+      - Settlements
+  /api/v1/settlements/{uuid}/hold:
+    post:
+      consumes:
+      - application/json
+      description: Place a settlement on hold for manual review. Admin only.
+      parameters:
+      - description: Settlement UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Place a settlement on hold
+      tags:
+      - Settlements
+  /api/v1/settlements/{uuid}/process:
+    post:
+      consumes:
+      - application/json
+      description: Transition a pending settlement to processing status. Admin only.
+      parameters:
+      - description: Settlement UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Start processing a settlement
+      tags:
+      - Settlements
+  /api/v1/support-tickets:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of support tickets with optional filters.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by category (platform_issue, payment_issue, organizer_issue)
+        in: query
+        name: category
+        type: string
+      - description: Filter by status (open, in_progress, resolved, closed)
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List support tickets
+      tags:
+      - SupportTickets
+    post:
+      consumes:
+      - application/json
+      description: Create a new support ticket with category, subject, and message.
+      parameters:
+      - description: Create support ticket request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.CreateSupportTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a support ticket
+      tags:
+      - SupportTickets
+  /api/v1/support-tickets/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a support ticket by UUID.
+      parameters:
+      - description: Support ticket UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get support ticket by UUID
+      tags:
+      - SupportTickets
+    put:
+      consumes:
+      - application/json
+      description: Update a support ticket's status.
+      parameters:
+      - description: Support ticket UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Update support ticket request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.UpdateSupportTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update support ticket status
+      tags:
+      - SupportTickets
+  /api/v1/tickets/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a ticket by UUID. Public endpoint.
+      parameters:
+      - description: Ticket UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get ticket by UUID
+      tags:
+      - Tickets
+    put:
+      consumes:
+      - application/json
+      description: Update ticket fields. Organizer only, must be the ticket owner.
+      parameters:
+      - description: Ticket UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      - description: Update ticket request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.UpdateTicketRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update a ticket
+      tags:
+      - Tickets
+  /api/v1/transactions:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of transactions with optional filters.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      - description: Filter by payment status
+        in: query
+        name: payment_status
+        type: string
+      - description: Filter by payment method
+        in: query
+        name: payment_method
+        type: string
+      - description: Search by external reference
+        in: query
+        name: search
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List transactions
+      tags:
+      - Transactions
+  /api/v1/transactions/{uuid}:
+    get:
+      consumes:
+      - application/json
+      description: Returns a transaction by UUID.
+      parameters:
+      - description: Transaction UUID
+        in: path
+        name: uuid
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get transaction by UUID
+      tags:
+      - Transactions
+  /api/v1/users/me:
+    get:
+      consumes:
+      - application/json
+      description: Returns the authenticated user's profile information.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get authenticated user profile
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      description: Update the authenticated user's profile fields such as name.
+      parameters:
+      - description: Update profile request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_workshopin_backend_internal_dto.UserUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update authenticated user profile
+      tags:
+      - Users
+  /api/v1/users/me/events:
+    get:
+      consumes:
+      - application/json
+      description: Returns a paginated list of events the current user has registered
+        for.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List events the authenticated user is participating in
+      tags:
+      - Participants
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

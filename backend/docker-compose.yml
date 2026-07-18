@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_ENV=development
+      - DATABASE_HOST=mysql
+      - DATABASE_PORT=3306
+      - DATABASE_USER=workshopin
+      - DATABASE_PASSWORD=workshopin_secret
+      - DATABASE_NAME=workshopin_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - public_data:/app/public
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - workshopin-network
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: workshopin_db
+      MYSQL_USER: workshopin
+      MYSQL_PASSWORD: workshopin_secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - workshopin-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - workshopin-network
+
+volumes:
+  mysql_data:
+  public_data:
+
+networks:
+  workshopin-network:
+    driver: bridge

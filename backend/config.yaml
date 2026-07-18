@@ -1,0 +1,55 @@
+app:
+  name: "workshopin-api"
+  port: 8080
+  env: "local"
+
+database:
+  host: "127.0.0.1"
+  port: 3306
+  user: "workshopin"
+  password: "workshopin_secret"
+  name: "workshopin_db"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 3600
+
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  secret: "change-me-in-production"
+  access_ttl: 900
+  refresh_ttl: 604800
+  issuer: "workshopin"
+
+cors:
+  allowed_origins:
+    - "*"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "PATCH"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Origin"
+    - "Content-Type"
+    - "Accept"
+    - "Authorization"
+  max_age: 43200
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 60
+
+payment:
+  default_gateway: "xendit"
+  platform_fee_percent: 5.0
+  xendit_api_key: ""
+  xendit_webhook_secret: ""
+  midtrans_server_key: ""
+  midtrans_webhook_secret: ""
